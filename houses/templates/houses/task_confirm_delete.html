@@ -1,0 +1,15 @@
+{% extends 'houses/base.html' %}
+
+{% block title %}Удаление задачи{% endblock %}
+
+{% block content %}
+    <h2>Удаление задачи</h2>
+    <p>Вы уверены, что хотите удалить задачу «{{ object.title }}»?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Удалить</button>
+    </form>
+
+    <p><a href="{% url 'houses:task_detail' object.pk %}">Отмена</a></p>
+{% endblock %}

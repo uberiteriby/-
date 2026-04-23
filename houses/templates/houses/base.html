@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<style> a {text-decoration: none;} </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Список задач{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <h1><a href="{% url 'houses:task_list' %}">Список задач</a></h1>
+        <nav>
+            <a href="{% url 'houses:task_list' %}">Все задачи</a> |
+            <a href="{% url 'houses:task_create' %}">Создать задачу</a>
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

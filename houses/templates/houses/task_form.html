@@ -1,0 +1,19 @@
+{% extends 'houses/base.html' %}
+
+{% block title %}
+    {% if form.instance.pk %}Редактирование задачи{% else %}Создание задачи{% endif %}
+{% endblock %}
+
+{% block content %}
+    <h2>
+        {% if form.instance.pk %}Редактирование задачи{% else %}Создание задачи{% endif %}
+    </h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить</button>
+    </form>
+
+    <p><a href="{% url 'houses:task_list' %}">Назад к списку</a></p>
+{% endblock %}

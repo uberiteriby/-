@@ -1,0 +1,18 @@
+{% extends 'houses/base.html' %}
+
+{% block title %}{{ task.title }}{% endblock %}
+
+{% block content %}
+    <h2>{{ task.title }}</h2>
+
+    <p><strong>Статус:</strong> {{ task.get_status_display }}</p>
+    <p><strong>Дата создания:</strong> {{ task.created_at|date:'d.m.Y H:i' }}</p>
+    <p><strong>Описание:</strong></p>
+    <p>{{ task.description|linebreaks }}</p>
+
+    <p>
+        <a href="{% url 'houses:task_update' task.pk %}">Редактировать</a> |
+        <a href="{% url 'houses:task_delete' task.pk %}">Удалить</a> |
+        <a href="{% url 'houses:task_list' %}">Назад к списку</a>
+    </p>
+{% endblock %}
